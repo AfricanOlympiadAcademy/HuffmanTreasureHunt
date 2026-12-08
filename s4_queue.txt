@@ -1,0 +1,21 @@
+# push these (number, letter) pairs in this order; pop all; smallest number first, ties by smaller letter
+6 E
+7 U
+1 C
+9 D
+6 S
+1 Q
+4 B
+2 N
+7 C
+4 C
+9 N
+1 S
+2 H
+1 S
+7 B
+4 B
+9 E
+5 N
+3 R
+2 S
