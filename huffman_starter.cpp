@@ -1,6 +1,6 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: Denys  &  Luis
 //
 //  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
 //        no other pair's code. The final message is opened live.
