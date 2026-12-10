@@ -56,9 +56,30 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // helper functions you need, write them above, and return the step's answer
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
-
-string solveStep1()  { /* s1_text.txt            */ return ""; }
 //Driver: Caleb
+string solveStep1()  { 
+    string ans;
+    vector<pair<char,int>> answerstring;
+    for(const auto& character : readFile("s1_text.txt")){
+        countsofchars[charcounts[character]].erase(character);
+        charcounts[character]++;
+        countsofchars[charcounts[character]].emplace(character);
+    }
+    for(const auto& [ch,chcount]: charcounts){
+        answerstring.push_back({ch,chcount});
+    }
+    sort(answerstring.begin(), answerstring.end(), [](const auto& a, const auto& b) {
+        if(a.second == b.second){
+            return a.first < b.first;
+        }
+        return a.second > b.second;
+    });    
+    for(int i =0;i <  answerstring.size();i++){
+        ans.push_back(answerstring[i].first);
+    }
+     return ans; 
+    }
+//Driver: Ovie
 string solveStep2()  {
        string answerstring;
         vector<string> partsofstep2 = partsOf("s2_table.txt");
@@ -90,29 +111,7 @@ string solveStep2()  {
     return answerstring;
      }
 
-     string solveStep3()  {  }
-string solveStep1()  { 
-    string ans;
-    vector<pair<char,int>> answerstring;
-    for(const auto& character : readFile("s1_text.txt")){
-        countsofchars[charcounts[character]].erase(character);
-        charcounts[character]++;
-        countsofchars[charcounts[character]].emplace(character);
-    }
-    for(const auto& [ch,chcount]: charcounts){
-        answerstring.push_back({ch,chcount});
-    }
-    sort(answerstring.begin(), answerstring.end(), [](const auto& a, const auto& b) {
-        if(a.second == b.second){
-            return a.first < b.first;
-        }
-        return a.second > b.second;
-    });    
-    for(int i =0;i <  answerstring.size();i++){
-        ans.push_back(answerstring[i].first);
-    }
-     return ans; 
-    }
+string solveStep3()  {  }
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
