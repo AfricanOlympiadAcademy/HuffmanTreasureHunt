@@ -94,7 +94,7 @@ string solveStep2() { // DRIVER: Joyce
     string bits = onlyBits(parts[1]);
     string decoded = "";
     string cur = "";
-    for (char b : bits) {
+    for(char b : bits) {
         cur += b;
         auto it = codeToChar.find(cur);
         if (it != codeToChar.end()) {
@@ -104,6 +104,7 @@ string solveStep2() { // DRIVER: Joyce
     }
     return decoded;
 } 
+
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
