@@ -111,9 +111,39 @@ string solveStep2()  {
     return answerstring;
      }
 
-string solveStep3()  {  }
-string solveStep2()  { /* s2_table.txt           */ return ""; }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
+string solveStep3()  { 
+    string answerstring;
+    vector<string> partsofstep2 = partsOf("clue1_codebook.txt");
+    unordered_map<string,char> charcodechar;
+    stringstream ss(partsofstep2[0]);
+    string line;
+    
+    while (getline(ss, line)) {
+   
+        
+        stringstream linestream(line);
+        int asciiVal;
+        string bitcode;
+        
+        // Read the integer ASCII code and the bit string
+        if (linestream >> asciiVal >> bitcode) {
+            charcodechar[bitcode] = static_cast<char>(asciiVal);
+        }
+    }
+        string workingstring;
+        for(int i = 0; i < partsofstep2[1].size();i++){
+            if(partsofstep2[1][i] == '0' || partsofstep2[1][i] == '1'){
+                workingstring += partsofstep2[1][i];
+           if(charcodechar[workingstring]){
+                answerstring+=charcodechar[workingstring];
+                workingstring.erase(0,workingstring.size());
+           }
+            }
+           
+        }
+    
+    return answerstring;
+    }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
