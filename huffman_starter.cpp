@@ -55,7 +55,33 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
 string solveStep1()  { /* s1_text.txt            */ return ""; }
-string solveStep2()  { /* s2_table.txt           */ return ""; }
+string solveStep2()  { string mn=readFile("s2_table.txt");
+                        unordered_map<string,int>se;
+                     
+                        for(int k=0;k<14;k++){
+                            int m;
+                            string e;
+                            cin>>e>>m;
+                            se[e]=m;
+
+    } 
+                        string c;
+                        cin>>c;
+                        ll sz=c.size();
+                        string cur;
+                        string ans;
+                        // char c = (char)decimal;
+                        for(int y=0;y<sz;y++){
+                            cur.push_back(c[y]);
+                            auto it = se.find(cur);
+                        if (it != se.end()) {
+                            char ok=(char)it->second;
+                            
+                            ans+=ok;
+                        // cout << "Alice's score: " << it->second << "\n";
+                        } 
+                    
+                        }     return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
@@ -86,3 +112,13 @@ int main(int argc, char** argv) {
     cout << "Stage key: " << checksum(answer) << "  (last two digits: " << checksum(answer) % 100 << ")\n";
     return 0;
 }
+
+
+
+// for(int p=0;p<5;p++){
+//                             cin>>d;
+//                         } 
+//                            string d;
+//                         for(int p=0;p<7;p++){
+//                             cin>>d;
+//                         }
