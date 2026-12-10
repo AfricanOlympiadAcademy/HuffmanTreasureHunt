@@ -53,7 +53,7 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // helper functions you need, write them above, and return the step's answer
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
-//drdriver:Saly
+//driver:Saly
 string solveStep1() {
    
     ifstream file("s1_text.txt");
@@ -78,7 +78,7 @@ string solveStep1() {
     return resultat;
 }
 //387051452
-
+//driver:Hasset
 string solveStep2()  { /* s2_table.txt           */
     ifstream fin("s2_table.txt");
     map<string,char> mp;
@@ -106,7 +106,56 @@ string solveStep2()  { /* s2_table.txt           */
     return ans; 
 }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
-string solveStep4()  { /* s4_queue.txt           */ return ""; }
+
+//driver: Saly
+string solveStep4() {
+    ifstream file("s4_queue.txt");
+
+    using Item = pair<int, char>;
+    priority_queue<Item, vector<Item>, greater<Item>> pq;
+
+    int num;
+    char letter;
+    
+    while (file.peek() != EOF) {
+        if (isdigit(file.peek())) {
+            file >> num;
+            while (file.peek() == ' ' || file.peek() == ',' || file.peek() == ':') {
+                file.get();
+            }
+            file >> letter;
+            pq.push({num, letter});
+        } else {
+            file.get();
+        }
+    }
+
+    string answer = "";
+    int count = 0;
+    Item firstItem, lastItem;
+
+    while (!pq.empty()) {
+        Item current = pq.top();
+        pq.pop();
+
+        if (count == 0) firstItem = current;
+        lastItem = current;
+        
+        answer += current.second;
+        count++;
+    }
+
+    cout << "Total items: " << count << "\n";
+    cout << "First item:  (" << firstItem.first << ", " << firstItem.second << ")\n";
+    cout << "Last item:   (" << lastItem.first << ", " << lastItem.second << ")\n";
+
+    return answer;
+}
+
+// 121551423
+    
+    
+//   /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
