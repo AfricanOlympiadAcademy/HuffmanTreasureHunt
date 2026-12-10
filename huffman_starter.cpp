@@ -55,8 +55,42 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
 string solveStep1()  { /* s1_text.txt            */ return ""; }
-string solveStep2()  { /* s2_table.txt           */ return ""; }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
+//Driver: Caleb
+string solveStep2()  {
+       string answerstring;
+        vector<string> partsofstep2 = partsOf("s2_table.txt");
+        unordered_map<string,char> charcodechar;
+    stringstream ss(partsofstep2[0]);
+    string line;
+    
+    while (getline(ss, line)) {
+        // Skip empty lines or comment lines starting with '#'
+        if (line.empty() || line[0] == '#') {
+            continue;
+        }
+        
+        stringstream linestream(line);
+        int asciiVal;
+        string bitcode;
+        
+        // Read the integer ASCII code and the bit string
+        if (linestream >> asciiVal >> bitcode) {
+            charcodechar[bitcode] = static_cast<char>(asciiVal);
+        }
+    }
+        string workingstring;
+        for(int i = 0; i < partsofstep2[1].size();i++){
+           workingstring += partsofstep2[1][i];
+           if(charcodechar[workingstring]){
+                answerstring+=charcodechar[workingstring];
+                workingstring.erase(0,workingstring.size());
+           }
+        }
+    
+    return answerstring;
+     }
+
+     string solveStep3()  {  }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
