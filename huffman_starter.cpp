@@ -53,8 +53,32 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // helper functions you need, write them above, and return the step's answer
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
+//drdriver:Saly
+string solveStep1() {
+   
+    ifstream file("s1_text.txt");
+    
+    map<char, int> count;
+    char c;
+    while (file.get(c)) {
+        count[c]++;
+    }
+    vector<pair<char, int>> list(count.begin(), count.end());
+    sort(list.begin(), list.end(), [](pair<char, int> a, pair<char, int> b) {
+        if (a.second == b.second) {
+            return a.first < b.first;
+        }
+        return a.second > b.second;     
+    });
+    string resultat = "";
+    for (auto element : list) {
+        resultat += element.first;
+    }
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
+    return resultat;
+}
+//387051452
+
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
