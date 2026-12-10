@@ -79,7 +79,32 @@ string solveStep1() {
 }
 //387051452
 
-string solveStep2()  { /* s2_table.txt           */ return ""; }
+string solveStep2()  { /* s2_table.txt           */
+    ifstream fin("s2_table.txt");
+    map<string,char> mp;
+    string line;
+    while(getline(fin,line)){
+        if(line == "# Part B: message bits") break;
+        if(line.empty() || line[0] == '#') continue;
+        stringstream ss(line);
+        int x;
+        string s;
+        ss >> x >> s;
+        mp[s] = char(x);
+    }
+    string bits;
+    string ans="";
+    fin >> bits;
+    string cur;
+    for(char c : bits){
+        cur += c;
+        if(mp.count(cur)){
+            ans+=mp[cur];
+            cur = "";
+        }
+    }
+    return ans; 
+}
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
