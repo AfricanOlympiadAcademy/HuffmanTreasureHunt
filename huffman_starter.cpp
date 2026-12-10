@@ -79,8 +79,31 @@ string solveStep1(){ // DRIVER: Tumi
 
     return chars; 
 } 
+    
+string solveStep2() { // DRIVER: Joyce
+    vector<string> parts = partsOf("s2_table.txt");
 
-string solveStep2()  { /* s2_table.txt           */ return ""; }
+    unordered_map<string, char> codeToChar;
+    istringstream tableStream(parts[0]);
+    int ascii;
+    string code;
+    while (tableStream >> ascii >> code) {
+        codeToChar[code] = static_cast<char>(ascii);
+    }
+
+    string bits = onlyBits(parts[1]);
+    string decoded = "";
+    string cur = "";
+    for (char b : bits) {
+        cur += b;
+        auto it = codeToChar.find(cur);
+        if (it != codeToChar.end()) {
+            decoded += it->second;
+            cur.clear();
+        }
+    }
+    return decoded;
+} 
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
