@@ -105,7 +105,35 @@ string solveStep2()  { /* s2_table.txt           */
     }
     return ans; 
 }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
+//driver:Hasset
+string solveStep3()  { /* clue1_codebook.txt     */
+    ifstream fin("clue1_codebook.txt");
+    map<string,char> mp;
+    string line;
+    while(getline(fin,line)){
+        if(line == "# Part B: the secret message (954 bits, line breaks mean nothing)") break;
+        if(line.empty() || line[0] == '#') continue;
+        stringstream ss(line);
+        int x;
+        string s;
+        ss >> x >> s;
+        mp[s] = char(x);
+    }
+    string ans="";
+    string bits, temp;
+    while(fin >> temp){
+        bits += temp;
+    }
+    string cur;
+    for(char c : bits){
+        cur += c;
+        if(mp.count(cur)){
+            ans+=mp[cur];
+            cur = "";
+        }
+    }
+    return ans;
+}
 
 //driver: Saly
 string solveStep4() {
