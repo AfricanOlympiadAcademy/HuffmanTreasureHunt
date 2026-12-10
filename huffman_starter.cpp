@@ -1,9 +1,7 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: ______CALEB________________  &  __________OVIE____________
 //
-//  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
-//        no other pair's code. The final message is opened live.
 //
 //  Build:  g++ -std=c++17 huffman_starter.cpp -o huff
 //  Run:    ./huff 1 
@@ -13,9 +11,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
+using umci = unordered_map<char,int>;
+using umisc = unordered_map<int,unordered_set<char>>;
 
 // ---------------------------------------------------------------- given ----
 // Stage key: run this on your answer and show the number to your teacher.
+
+umci charcounts;
+umisc countsofchars;
 const ll MOD = 1000000007LL;
 ll checksum(const string& s) {
     ll h = 0;
@@ -64,10 +67,7 @@ string solveStep2()  {
     string line;
     
     while (getline(ss, line)) {
-        // Skip empty lines or comment lines starting with '#'
-        if (line.empty() || line[0] == '#') {
-            continue;
-        }
+   
         
         stringstream linestream(line);
         int asciiVal;
@@ -91,6 +91,30 @@ string solveStep2()  {
      }
 
      string solveStep3()  {  }
+string solveStep1()  { 
+    string ans;
+    vector<pair<char,int>> answerstring;
+    for(const auto& character : readFile("s1_text.txt")){
+        countsofchars[charcounts[character]].erase(character);
+        charcounts[character]++;
+        countsofchars[charcounts[character]].emplace(character);
+    }
+    for(const auto& [ch,chcount]: charcounts){
+        answerstring.push_back({ch,chcount});
+    }
+    sort(answerstring.begin(), answerstring.end(), [](const auto& a, const auto& b) {
+        if(a.second == b.second){
+            return a.first < b.first;
+        }
+        return a.second > b.second;
+    });    
+    for(int i =0;i <  answerstring.size();i++){
+        ans.push_back(answerstring[i].first);
+    }
+     return ans; 
+    }
+string solveStep2()  { /* s2_table.txt           */ return ""; }
+string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
