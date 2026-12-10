@@ -1,9 +1,7 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: ______CALEB________________  &  __________OVIE____________
 //
-//  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
-//        no other pair's code. The final message is opened live.
 //
 //  Build:  g++ -std=c++17 huffman_starter.cpp -o huff
 //  Run:    ./huff 1 
@@ -13,9 +11,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
+using umci = unordered_map<char,int>;
+using umisc = unordered_map<int,unordered_set<char>>;
 
 // ---------------------------------------------------------------- given ----
 // Stage key: run this on your answer and show the number to your teacher.
+
+umci charcounts;
+umisc countsofchars;
 const ll MOD = 1000000007LL;
 ll checksum(const string& s) {
     ll h = 0;
@@ -54,7 +57,28 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
+string solveStep1()  { 
+    string ans;
+    vector<pair<char,int>> answerstring;
+    for(const auto& character : readFile("s1_text.txt")){
+        countsofchars[charcounts[character]].erase(character);
+        charcounts[character]++;
+        countsofchars[charcounts[character]].emplace(character);
+    }
+    for(const auto& [ch,chcount]: charcounts){
+        answerstring.push_back({ch,chcount});
+    }
+    sort(answerstring.begin(), answerstring.end(), [](const auto& a, const auto& b) {
+        if(a.second == b.second){
+            return a.first < b.first;
+        }
+        return a.second > b.second;
+    });    
+    for(int i =0;i <  answerstring.size();i++){
+        ans.push_back(answerstring[i].first);
+    }
+     return ans; 
+    }
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
