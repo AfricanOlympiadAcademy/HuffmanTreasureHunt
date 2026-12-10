@@ -57,6 +57,40 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
+string solveStep1()  { /* s1_text.txt            */ return ""; }
+//Driver: Caleb
+string solveStep2()  {
+       string answerstring;
+        vector<string> partsofstep2 = partsOf("s2_table.txt");
+        unordered_map<string,char> charcodechar;
+    stringstream ss(partsofstep2[0]);
+    string line;
+    
+    while (getline(ss, line)) {
+   
+        
+        stringstream linestream(line);
+        int asciiVal;
+        string bitcode;
+        
+        // Read the integer ASCII code and the bit string
+        if (linestream >> asciiVal >> bitcode) {
+            charcodechar[bitcode] = static_cast<char>(asciiVal);
+        }
+    }
+        string workingstring;
+        for(int i = 0; i < partsofstep2[1].size();i++){
+           workingstring += partsofstep2[1][i];
+           if(charcodechar[workingstring]){
+                answerstring+=charcodechar[workingstring];
+                workingstring.erase(0,workingstring.size());
+           }
+        }
+    
+    return answerstring;
+     }
+
+     string solveStep3()  {  }
 string solveStep1()  { 
     string ans;
     vector<pair<char,int>> answerstring;
