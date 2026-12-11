@@ -1,6 +1,6 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: Tumi & Joyce
 //
 //  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
 //        no other pair's code. The final message is opened live.
@@ -54,10 +54,103 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
-string solveStep2()  { /* s2_table.txt           */ return ""; }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
-string solveStep4()  { /* s4_queue.txt           */ return ""; }
+string solveStep1(){ // DRIVER: Tumi  
+    string s;
+    unordered_map <char, int> charFreq;
+
+    ifstream fin("s1_text.txt");
+    getline(fin, s);
+    fin.close();
+
+    for(char c : s){
+        charFreq[c]++;
+    }
+
+    vector<pair<char, int>> sorted (charFreq.begin(), charFreq.end());
+    sort(sorted.begin(), sorted.end(), [](auto a, auto b){
+        if(a.second != b.second) return a.second > b.second;
+        else return a.first < b.first;
+    });
+
+    string chars = "";
+    for(int i = 0; i < sorted.size(); i++){
+        chars.push_back(sorted[i].first);
+    }
+
+    return chars; 
+} 
+    
+string solveStep2() { // DRIVER: Joyce
+    vector<string> parts = partsOf("s2_table.txt");
+
+    unordered_map<string, char> codeToChar;
+    istringstream tableStream(parts[0]);
+    int ascii;
+    string code;
+    while (tableStream >> ascii >> code) {
+        codeToChar[code] = static_cast<char>(ascii);
+    }
+
+    string bits = onlyBits(parts[1]);
+    string decoded = "";
+    string cur = "";
+    for(char b : bits) {
+        cur += b;
+        auto it = codeToChar.find(cur);
+        if (it != codeToChar.end()) {
+            decoded += it->second;
+            cur.clear();
+        }
+    }
+    return decoded;
+} 
+string solveStep3() { // DRIVER: Joyce
+    vector<string> parts = partsOf("clue1_codebook.txt");
+
+    unordered_map<string, char> codeToChar;
+    istringstream tableStream(parts[0]);
+    int ascii;
+    string code;
+    while (tableStream >> ascii >> code) {
+        codeToChar[code] = static_cast<char>(ascii);
+    }
+
+    string bits = onlyBits(parts[1]);
+    string decoded = "";
+    string cur = "";
+    for (char b : bits) {
+        cur += b;
+        auto it = codeToChar.find(cur);
+        if (it != codeToChar.end()) {
+            decoded += it->second;
+            cur.clear();
+        }
+    }
+    return decoded;
+} 
+
+string solveStep4() { //DRIVER: Tumi 
+    priority_queue<pair<int,char>, vector<pair<int,char>>, greater<pair<int,char>>> orderedChars;
+    int num;
+    char letter;
+    string line, result = "";
+
+    ifstream fin("s4_queue.txt");
+    getline(fin, line);
+    while(fin >> num >> letter){
+        orderedChars.push({num,letter});
+    }
+    fin.close();
+
+    while(!orderedChars.empty()){
+        auto x = orderedChars.top();
+        result += x.second;
+        orderedChars.pop();
+    }
+
+    return result; 
+
+}
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
