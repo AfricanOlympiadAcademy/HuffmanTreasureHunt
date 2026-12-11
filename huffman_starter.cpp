@@ -94,6 +94,30 @@ string solveStep2() { // DRIVER: Joyce
     string bits = onlyBits(parts[1]);
     string decoded = "";
     string cur = "";
+    for(char b : bits) {
+        cur += b;
+        auto it = codeToChar.find(cur);
+        if (it != codeToChar.end()) {
+            decoded += it->second;
+            cur.clear();
+        }
+    }
+    return decoded;
+} 
+string solveStep3() { // DRIVER: Joyce
+    vector<string> parts = partsOf("clue1_codebook.txt");
+
+    unordered_map<string, char> codeToChar;
+    istringstream tableStream(parts[0]);
+    int ascii;
+    string code;
+    while (tableStream >> ascii >> code) {
+        codeToChar[code] = static_cast<char>(ascii);
+    }
+
+    string bits = onlyBits(parts[1]);
+    string decoded = "";
+    string cur = "";
     for (char b : bits) {
         cur += b;
         auto it = codeToChar.find(cur);
@@ -104,8 +128,29 @@ string solveStep2() { // DRIVER: Joyce
     }
     return decoded;
 } 
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
-string solveStep4()  { /* s4_queue.txt           */ return ""; }
+
+string solveStep4() { //DRIVER: Tumi 
+    priority_queue<pair<int,char>, vector<pair<int,char>>, greater<pair<int,char>>> orderedChars;
+    int num;
+    char letter;
+    string line, result = "";
+
+    ifstream fin("s4_queue.txt");
+    getline(fin, line);
+    while(fin >> num >> letter){
+        orderedChars.push({num,letter});
+    }
+    fin.close();
+
+    while(!orderedChars.empty()){
+        auto x = orderedChars.top();
+        result += x.second;
+        orderedChars.pop();
+    }
+
+    return result; 
+
+}
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
