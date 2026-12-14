@@ -104,6 +104,7 @@ string solveStep2() { // DRIVER: Joyce
     }
     return decoded;
 } 
+
 string solveStep3() { // DRIVER: Joyce
     vector<string> parts = partsOf("clue1_codebook.txt");
 
@@ -119,30 +120,6 @@ string solveStep3() { // DRIVER: Joyce
     string decoded = "";
     string cur = "";
     for(char b : bits) {
-        cur += b;
-        auto it = codeToChar.find(cur);
-        if (it != codeToChar.end()) {
-            decoded += it->second;
-            cur.clear();
-        }
-    }
-    return decoded;
-} 
-string solveStep3() { // DRIVER: Joyce
-    vector<string> parts = partsOf("clue1_codebook.txt");
-
-    unordered_map<string, char> codeToChar;
-    istringstream tableStream(parts[0]);
-    int ascii;
-    string code;
-    while (tableStream >> ascii >> code) {
-        codeToChar[code] = static_cast<char>(ascii);
-    }
-
-    string bits = onlyBits(parts[1]);
-    string decoded = "";
-    string cur = "";
-    for (char b : bits) {
         cur += b;
         auto it = codeToChar.find(cur);
         if (it != codeToChar.end()) {
@@ -173,15 +150,34 @@ string solveStep4() { //DRIVER: Tumi
     }
 
     return result; 
-
 }
-string solveStep5()  { /* s5_freq.txt            */ return ""; }
+
+string solveStep5()  { 
+    string line;
+    int ascii, freq;
+
+    ifstream fin("s5_freq.txt");
+    getline(fin, line);
+    while(fin >> ascii >> freq){
+
+    }
+    fin.close();
+    
+    return ""; 
+}
+
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
+
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
+
 string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
+
 string solveStep9()  { /* s9_bits.txt            */ return ""; }
+
 string solveStep10() { /* clue4_sealed_box.huff  (in clue4.zip) */ return ""; }
+
 string solveStep11() { /* clue5_last_lock.huff   (in clue5.zip) */ return ""; }
+
 string solveStep12() { /* s12_input.txt -> also save your file as s12.huff */ return ""; }
 
 // ----------------------------------------------------------------- main ----
