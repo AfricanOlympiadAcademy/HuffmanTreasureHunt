@@ -131,7 +131,61 @@ string solveStep3() { // DRIVER: Joyce
 
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
-string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
+struct Node {
+    int freq;
+    int ascii;
+    int order;
+    Node *left, *right;
+
+    Node(int f, int a, int o, Node* l = nullptr, Node* r = nullptr)
+        : freq(f), ascii(a), order(o), left(l), right(r) {}
+};
+
+struct CompareNode {
+    bool operator()(Node* a, Node* b) {
+        if (a->freq != b->freq) return a->freq > b->freq;
+        return a->order > b->order;
+    }
+};
+
+string solveStep6() { // DRIVER: Joyce
+    vector<string> parts = partsOf("clue2_frequency_scroll.txt");
+    istringstream freqStream(parts[0]);
+
+    priority_queue<Node*, vector<Node*>, CompareNode> pq;
+    int ascii, freq;
+    int nextOrder = 0;
+
+    while (freqStream >> ascii >> freq) {
+        pq.push(new Node(freq, ascii, nextOrder++));
+    }
+    if (pq.empty()) return "";
+    if (pq.size() == 1) {
+        Node* only = pq.top(); pq.pop();
+        pq.push(new Node(only->freq, -1, nextOrder++, only, nullptr));
+    }
+
+    while (pq.size() > 1) {
+        Node* left = pq.top(); pq.pop();
+        Node* right = pq.top(); pq.pop();
+        pq.push(new Node(left->freq + right->freq, -1, nextOrder++, left, right));
+    }
+    Node* root = pq.top();
+    string bits = onlyBits(parts[1]);
+    string decoded = "";
+    Node* cur = root;
+
+    for (char bit : bits) {
+        cur = (bit == '0') ? cur->left : cur->right;
+        if (cur->ascii != -1) {
+            decoded += static_cast<char>(cur->ascii);
+            cur = root;
+        }
+    }
+
+    return decoded;
+}
+
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
 string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
 string solveStep9()  { /* s9_bits.txt            */ return ""; }
