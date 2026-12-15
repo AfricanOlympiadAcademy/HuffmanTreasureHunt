@@ -152,44 +152,64 @@ string solveStep4() { // DRIVER: Tumi
     return result; 
 }
 
+// For solveStep5() and solveStep6()
 struct Node {
-    int freq;
-    int ascii;
-    int order;
+    int freq, ascii, order;
     Node *left, *right;
 
-    Node(int f, int a, int o, Node* l = nullptr, Node* r = nullptr)
+    Node(int f, int a, int o, Node *l = nullptr, Node *r = nullptr)
         : freq(f), ascii(a), order(o), left(l), right(r) {}
 };
-
 struct CompareNode {
-    bool operator()(Node* a, Node* b) {
+    bool operator()(Node *a, Node *b) {
         if (a->freq != b->freq) return a->freq > b->freq;
         return a->order > b->order;
     }
 };
+void getCodes(Node *cur, string path, vector<string> &codes) {
+    if (cur->left == nullptr && cur->right == nullptr) {
+        codes[cur->ascii] = path;
+        return;
+    }
+    getCodes(cur->left, path + "0", codes);
+    getCodes(cur->right, path + "1", codes);
+}
 
 string solveStep5()  { // DRIVER: Tumi
-    vector<Node> nodes;
     string line;
-    int ascii, freq, id;
-    vector<pair<int, int>> tree;
-    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> freqTree;
+    int ascii, freq, id = 0, asciiLargest = 0;
+    priority_queue<Node*, vector<Node*>, CompareNode> tree;
 
     ifstream fin("s5_freq.txt");
     getline(fin, line);
     while(fin >> ascii >> freq){;
-        tree.push_back({freq, ascii});
+        tree.push(new Node(freq, ascii, id++));
+        if(ascii > asciiLargest) asciiLargest = ascii;
     }
     fin.close();
-
-    sort(tree.begin(), tree.end());
-    for(auto p : tree){
-        // Node parent;
+    
+    if(tree.empty()) return "";
+    if(tree.size() == 1) {
+        Node *only = tree.top(); tree.pop();
+        tree.push(new Node(only->freq, -1, id++, only, nullptr));
+    }
+    while(tree.size() > 1) {
+        Node *left = tree.top(); tree.pop();
+        Node *right = tree.top(); tree.pop();
+        tree.push(new Node(left->freq + right->freq, -1, id++, left, right));
     }
 
+    Node *root = tree.top();
+    Node *cur = root;
+    vector<string> codetable(asciiLargest + 1);
+    string codes = "";
     
-    return ""; 
+    getCodes(root, "", codetable);
+
+    for(int c = 0; c < codetable.size(); c++){
+        if(!codetable.empty()) codes += codetable[c];
+    }
+    return codes;
 }
 
 string solveStep6() { // DRIVER: Joyce
