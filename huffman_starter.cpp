@@ -130,7 +130,7 @@ string solveStep3() { // DRIVER: Joyce
     return decoded;
 } 
 
-string solveStep4() { //DRIVER: Tumi 
+string solveStep4() { // DRIVER: Tumi 
     priority_queue<pair<int,char>, vector<pair<int,char>>, greater<pair<int,char>>> orderedChars;
     int num;
     char letter;
@@ -153,15 +153,28 @@ string solveStep4() { //DRIVER: Tumi
 }
 
 string solveStep5()  { 
+    struct Node {
+        int freq, left, right;
+        char leaf;
+    };
+    vector<Node> nodes;
     string line;
-    int ascii, freq;
+    int ascii, freq, id;
+    vector<pair<int, int>> tree;
+    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> freqTree;
 
     ifstream fin("s5_freq.txt");
     getline(fin, line);
-    while(fin >> ascii >> freq){
-
+    while(fin >> ascii >> freq){;
+        tree.push_back({freq, ascii});
     }
     fin.close();
+
+    sort(tree.begin(), tree.end());
+    for(auto p : tree){
+        Node parent;
+    }
+
     
     return ""; 
 }
@@ -199,3 +212,5 @@ int main(int argc, char** argv) {
     cout << "Stage key: " << checksum(answer) << "  (last two digits: " << checksum(answer) % 100 << ")\n";
     return 0;
 }
+
+
