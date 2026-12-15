@@ -455,7 +455,7 @@ string solveStep7()  {
         Node(int c, int val, int id) : ch(c), value(val), id(id), left(nullptr), right(nullptr) {} 
     };
 
-    //Made this function cz these \n things go so annoying.
+    //Made this function cz these \n things got so annoying.
     auto cleanBits = [](const string& raw) -> string {
         string cleaned;
         for (char c : raw) {
@@ -656,7 +656,102 @@ string solveStep11() {
 
     return answerstring;
  }
-string solveStep12() { /* s12_input.txt -> also save your file as s12.huff */ return ""; }
+string solveStep12() { 
+    vector<string> inputvector = partsOf("s12_input.txt");
+    string input = inputvector[0];
+    unordered_map<char, int> charfreqs;
+    for (const auto ch : input) {
+        charfreqs[ch]++;
+    }
+    priority_queue<pair<int, char>> countsofchars;
+    for (const auto& [ch, count] : charfreqs) {
+        countsofchars.push({count, ch});
+    }
+    vector<pair<char, int>> sorted_chars;
+    while (!countsofchars.empty()) {
+        auto [count, ch] = countsofchars.top();
+        countsofchars.pop();
+        sorted_chars.push_back({ch, count});
+    }
+    struct Node { 
+        int ch; 
+        int value; 
+        int id;
+        string idstring = "";
+        Node* left; 
+        Node* right; 
+        Node(int c, int val, int id) : ch(c), value(val), id(id), left(nullptr), right(nullptr) {} 
+    };
+    struct CompareNode {
+        bool operator()(Node* a, Node* b) {
+            if (a->value == b->value) {
+                return a->id > b->id;
+            }
+            return a->value > b->value; 
+        }
+    };
+
+    int nodecount = 0;
+    priority_queue<Node*, vector<Node*>, CompareNode> minqueue;
+for (const auto& [ch, chcount] : sorted_chars) {
+        minqueue.push(new Node(ch, chcount, nodecount++));
+    }
+
+    while (minqueue.size() > 1) {
+        Node* child1 = minqueue.top(); minqueue.pop();
+        Node* child2 = minqueue.top(); minqueue.pop();
+
+        Node* newNode = new Node(256, child1->value + child2->value, nodecount++);
+        newNode->left = child1;
+        newNode->right = child2;
+        minqueue.push(newNode);
+    }
+
+    Node* root = minqueue.top();
+    string answerstring;
+    Node* curr = root;
+    auto assignPrefix = [](auto& self, Node* current, string prefix) -> void {
+            if (current == nullptr) {
+                return;
+            }
+
+            current->idstring = prefix; 
+            self(self, current->left, prefix + "0");
+            self(self, current->right, prefix + "1");
+        };
+        assignPrefix(assignPrefix, root, "");
+    auto getleaves = [](auto& self, Node* thisroot) -> vector<Node*> {
+        vector<Node*> ans;
+        if (!thisroot) return ans;
+        if (!thisroot->left && !thisroot->right) {
+            ans.push_back(thisroot);
+        } else {
+            if (thisroot->left) {
+                auto leftLeaves = self(self, thisroot->left);
+                ans.insert(ans.end(), leftLeaves.begin(), leftLeaves.end());
+            }
+            if (thisroot->right) {
+                auto rightLeaves = self(self, thisroot->right);
+                ans.insert(ans.end(), rightLeaves.begin(), rightLeaves.end());
+            }
+        }
+        return ans;
+    };
+    vector<Node*> rootchildren = getleaves(getleaves,root);
+    sort(rootchildren.begin(),rootchildren.end(), [](Node* a, Node* b) {
+        return a->ch < b->ch;
+    });
+    assignPrefix[assignPrefix,root,""];
+    unordered_map<char,string> charbinarycodes;
+    for(const auto& leaf : getleaves(getleaves,root)){
+        charbinarycodes[leaf->ch] = leaf->idstring;
+    }
+    string binaryansstring;
+    for(const auto& ch : input){
+        binaryansstring += charbinarycodes[ch];
+    }
+    
+}
 
 // ----------------------------------------------------------------- main ----
 // Run:  ./huff 3     -> prints step 3's answer and its stage key
