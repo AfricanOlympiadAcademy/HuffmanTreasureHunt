@@ -182,7 +182,7 @@ string solveStep4() {
 
 // 121551423
 
-
+// driver : Saly
 struct Node {
     int ch, id;
     long long freq;
@@ -191,14 +191,14 @@ struct Node {
         : ch(c), freq(f), id(i), left(l), right(r) {}
 };
 
-// Règle d'Ineza : trie du plus petit au plus grand (fréquence, puis id)
+
 struct Cmp {
     bool operator()(Node* a, Node* b) {
         return a->freq != b->freq ? a->freq > b->freq : a->id > b->id;
     }
 };
 
-// Lit un texte de fréquences et construit l'arbre
+
 Node* buildTree(string text) {
     map<int, long long> freqs;
     stringstream ss(text);
@@ -212,17 +212,17 @@ Node* buildTree(string text) {
 
     priority_queue<Node*, vector<Node*>, Cmp> pq;
     int id = 0;
-    for (auto [c, count] : freqs) pq.push(new Node(c, count, id++)); // id attribué par ordre ASCII
+    for (auto [c, count] : freqs) pq.push(new Node(c, count, id++));
 
     while (pq.size() > 1) {
-        Node* L = pq.top(); pq.pop(); // 1er = gauche (0)
-        Node* R = pq.top(); pq.pop(); // 2e = droite (1)
+        Node* L = pq.top(); pq.pop(); 
+        Node* R = pq.top(); pq.pop();
         pq.push(new Node(-1, L->freq + R->freq, id++, L, R));
     }
     return pq.top();
 }
 
-// driver:<ton_nom>
+
 void getCodes(Node* n, string path, map<int, string>& codes) {
     if (!n) return;
     if (n->ch != -1) { codes[n->ch] = path; return; }
@@ -230,7 +230,7 @@ void getCodes(Node* n, string path, map<int, string>& codes) {
     getCodes(n->right, path + "1", codes);
 }
 
-// driver:<Nom>
+
 string solveStep5() {
     Node* root = buildTree(readFile("s5_freq.txt"));
     map<int, string> codes;
@@ -240,7 +240,7 @@ string solveStep5() {
     return ans;
 }
 
-// driver:<ton_nom>
+//Driver : Hasset
 string solveStep6() {
     auto parts = partsOf("clue2/clue2_frequency_scroll.txt");
     Node* root = buildTree(parts[0]);
@@ -257,13 +257,13 @@ string solveStep6() {
     return ans;
 }
 
-// driver:<ton_nom>
+
 string toBits(Node* n) {
     if (n->ch != -1) return "1" + bitset<8>(n->ch).to_string();
     return "0" + toBits(n->left) + toBits(n->right);
 }
 
-// driver:<Nom>
+
 string solveStep7() {
     return toBits(buildTree(readFile("s7_freq.txt")));
 }
