@@ -582,7 +582,80 @@ string solveStep10() {
     return answerstring;
 }
 
-string solveStep11() { /* clue5_last_lock.huff   (in clue5.zip) */ return ""; }
+string solveStep11() { 
+    ifstream file("clue5/clue5_last_lock.huff", ios::binary);
+    string bytestring((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
+    bytestring.erase(0, 4);
+    int numofchars = static_cast<unsigned char>(bytestring[0]);
+    bytestring.erase(0, 1);
+    map<unsigned char, int> charcounts;
+    int total_chars = 0;
+
+    for (int i = 0; i < numofchars; i++) {
+        unsigned char ch = static_cast<unsigned char>(bytestring[0]);
+        uint32_t chintcounts = 
+            (static_cast<uint32_t>(static_cast<unsigned char>(bytestring[1])) << 24) |
+            (static_cast<uint32_t>(static_cast<unsigned char>(bytestring[2])) << 16) |
+            (static_cast<uint32_t>(static_cast<unsigned char>(bytestring[3])) << 8)  |
+            (static_cast<uint32_t>(static_cast<unsigned char>(bytestring[4])));
+        bytestring.erase(0, 5);
+
+        charcounts[ch] = chintcounts;
+        total_chars += chintcounts;
+    }
+    struct Node { 
+        int ch; 
+        int value; 
+        int id;
+        Node* left; 
+        Node* right; 
+        Node(int c, int val, int id) : ch(c), value(val), id(id), left(nullptr), right(nullptr) {} 
+    };
+    struct CompareNode {
+        bool operator()(Node* a, Node* b) {
+            if (a->value == b->value) {
+                return a->id > b->id;
+            }
+            return a->value > b->value; 
+        }
+    };
+
+    int nodecount = 0;
+    priority_queue<Node*, vector<Node*>, CompareNode> minqueue;
+    for (const auto& [ch, chcount] : charcounts) {
+        minqueue.push(new Node(ch, chcount, nodecount++));
+    }
+
+    while (minqueue.size() > 1) {
+        Node* child1 = minqueue.top(); minqueue.pop();
+        Node* child2 = minqueue.top(); minqueue.pop();
+
+        Node* newNode = new Node(256, child1->value + child2->value, nodecount++);
+        newNode->left = child1;
+        newNode->right = child2;
+        minqueue.push(newNode);
+    }
+
+    Node* root = minqueue.top();
+    string answerstring;
+    Node* curr = root;
+
+    for (unsigned char byte : bytestring) {
+        for (int bit = 7; bit >= 0; bit--) {
+            int b = (byte >> bit) & 1;
+            curr = (b == 0) ? curr->left : curr->right;
+            if (!curr->left && !curr->right) {
+                answerstring.push_back(static_cast<char>(curr->ch));
+                curr = root;
+                if (answerstring.size() == total_chars) {
+                    return answerstring;
+                }
+            }
+        }
+    }
+
+    return answerstring;
+ }
 string solveStep12() { /* s12_input.txt -> also save your file as s12.huff */ return ""; }
 
 // ----------------------------------------------------------------- main ----
