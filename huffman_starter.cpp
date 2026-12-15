@@ -181,12 +181,93 @@ string solveStep4() {
 }
 
 // 121551423
-    
-    
-//   /* s4_queue.txt           */ return ""; }
-string solveStep5()  { /* s5_freq.txt            */ return ""; }
-string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
-string solveStep7()  { /* s7_freq.txt            */ return ""; }
+
+
+struct Node {
+    int ch, id;
+    long long freq;
+    Node *left, *right;
+    Node(int c, long long f, int i, Node* l = nullptr, Node* r = nullptr)
+        : ch(c), freq(f), id(i), left(l), right(r) {}
+};
+
+// Règle d'Ineza : trie du plus petit au plus grand (fréquence, puis id)
+struct Cmp {
+    bool operator()(Node* a, Node* b) {
+        return a->freq != b->freq ? a->freq > b->freq : a->id > b->id;
+    }
+};
+
+// Lit un texte de fréquences et construit l'arbre
+Node* buildTree(string text) {
+    map<int, long long> freqs;
+    stringstream ss(text);
+    int ch; long long f;
+    string line;
+    while (getline(ss, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        stringstream ls(line);
+        if (ls >> ch >> f) freqs[ch] = f;
+    }
+
+    priority_queue<Node*, vector<Node*>, Cmp> pq;
+    int id = 0;
+    for (auto [c, count] : freqs) pq.push(new Node(c, count, id++)); // id attribué par ordre ASCII
+
+    while (pq.size() > 1) {
+        Node* L = pq.top(); pq.pop(); // 1er = gauche (0)
+        Node* R = pq.top(); pq.pop(); // 2e = droite (1)
+        pq.push(new Node(-1, L->freq + R->freq, id++, L, R));
+    }
+    return pq.top();
+}
+
+// driver:<ton_nom>
+void getCodes(Node* n, string path, map<int, string>& codes) {
+    if (!n) return;
+    if (n->ch != -1) { codes[n->ch] = path; return; }
+    getCodes(n->left, path + "0", codes);
+    getCodes(n->right, path + "1", codes);
+}
+
+// driver:<Nom>
+string solveStep5() {
+    Node* root = buildTree(readFile("s5_freq.txt"));
+    map<int, string> codes;
+    getCodes(root, "", codes);
+    string ans = "";
+    for (auto [c, code] : codes) ans += code;
+    return ans;
+}
+
+// driver:<ton_nom>
+string solveStep6() {
+    auto parts = partsOf("clue2/clue2_frequency_scroll.txt");
+    Node* root = buildTree(parts[0]);
+    Node* curr = root;
+    string ans = "";
+
+    for (char b : onlyBits(parts[1])) {
+        curr = (b == '0') ? curr->left : curr->right;
+        if (curr->ch != -1) {
+            ans += (char)curr->ch;
+            curr = root;
+        }
+    }
+    return ans;
+}
+
+// driver:<ton_nom>
+string toBits(Node* n) {
+    if (n->ch != -1) return "1" + bitset<8>(n->ch).to_string();
+    return "0" + toBits(n->left) + toBits(n->right);
+}
+
+// driver:<Nom>
+string solveStep7() {
+    return toBits(buildTree(readFile("s7_freq.txt")));
+}
+
 string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
 string solveStep9()  { /* s9_bits.txt            */ return ""; }
 string solveStep10() { /* clue4_sealed_box.huff  (in clue4.zip) */ return ""; }
