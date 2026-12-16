@@ -735,8 +735,6 @@ string solveStep12() {
                 x |= (1U << (31 - b));
             }
         }
-
-        // Calculate exact bytes needed (1 to 4) for this chunk
         int bytesNeeded = (bitsInChunk + 7) / 8;
         int minShift = 32 - (bytesNeeded * 8);
 
