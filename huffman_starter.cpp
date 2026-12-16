@@ -508,6 +508,8 @@ string solveStep7()  {
     }
 string solveStep9()  { /* s9_bits.txt            */ return ""; }
 string solveStep10() {
+    //"s12.huff" Use this in the line 513 to test step12 cz thats what it says in the huffman treasure hunt doc.
+    //"practice_final.huff" We should use this to test the final one
     ifstream file("clue4/clue4_sealed_box.huff", ios::binary);
     string bytestring((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
     bytestring.erase(0, 4);
@@ -656,44 +658,33 @@ string solveStep11() {
 
     return answerstring;
  }
-string solveStep12() { 
-    vector<string> inputvector = partsOf("s12_input.txt");
-    string input = inputvector[0];
-    unordered_map<char, int> charfreqs;
-    for (const auto ch : input) {
+string solveStep12() {
+    string input = partsOf("s12_input.txt")[0];
+    map<unsigned char, int> charfreqs;
+    for (unsigned char ch : input) {
         charfreqs[ch]++;
     }
-    priority_queue<pair<int, char>> countsofchars;
-    for (const auto& [ch, count] : charfreqs) {
-        countsofchars.push({count, ch});
-    }
-    vector<pair<char, int>> sorted_chars;
-    while (!countsofchars.empty()) {
-        auto [count, ch] = countsofchars.top();
-        countsofchars.pop();
-        sorted_chars.push_back({ch, count});
-    }
-    struct Node { 
-        int ch; 
-        int value; 
+
+    struct Node {
+        int ch;
+        int value;
         int id;
-        string idstring = "";
-        Node* left; 
-        Node* right; 
-        Node(int c, int val, int id) : ch(c), value(val), id(id), left(nullptr), right(nullptr) {} 
+        Node* left;
+        Node* right;
+        Node(int c, int val, int id) : ch(c), value(val), id(id), left(nullptr), right(nullptr) {}
     };
     struct CompareNode {
         bool operator()(Node* a, Node* b) {
             if (a->value == b->value) {
                 return a->id > b->id;
             }
-            return a->value > b->value; 
+            return a->value > b->value;
         }
     };
 
     int nodecount = 0;
     priority_queue<Node*, vector<Node*>, CompareNode> minqueue;
-for (const auto& [ch, chcount] : sorted_chars) {
+    for (const auto& [ch, chcount] : charfreqs) {
         minqueue.push(new Node(ch, chcount, nodecount++));
     }
 
@@ -708,51 +699,57 @@ for (const auto& [ch, chcount] : sorted_chars) {
     }
 
     Node* root = minqueue.top();
-    string answerstring;
-    Node* curr = root;
-    auto assignPrefix = [](auto& self, Node* current, string prefix) -> void {
-            if (current == nullptr) {
-                return;
-            }
+    unordered_map<unsigned char, string> charbinarycodes;
+    auto assignPrefix = [&](auto& self, Node* current, string prefix) -> void {
+        if (!current) return;
+        if (!current->left && !current->right) {
+            charbinarycodes[static_cast<unsigned char>(current->ch)] = prefix;
+            return;
+        }
+        self(self, current->left, prefix + "0");
+        self(self, current->right, prefix + "1");
+    };
+    assignPrefix(assignPrefix, root, "");
+    string outBytes = "HUF1";
+    outBytes.push_back(static_cast<char>(charfreqs.size()));
 
-            current->idstring = prefix; 
-            self(self, current->left, prefix + "0");
-            self(self, current->right, prefix + "1");
-        };
-        assignPrefix(assignPrefix, root, "");
-    auto getleaves = [](auto& self, Node* thisroot) -> vector<Node*> {
-        vector<Node*> ans;
-        if (!thisroot) return ans;
-        if (!thisroot->left && !thisroot->right) {
-            ans.push_back(thisroot);
-        } else {
-            if (thisroot->left) {
-                auto leftLeaves = self(self, thisroot->left);
-                ans.insert(ans.end(), leftLeaves.begin(), leftLeaves.end());
-            }
-            if (thisroot->right) {
-                auto rightLeaves = self(self, thisroot->right);
-                ans.insert(ans.end(), rightLeaves.begin(), rightLeaves.end());
+    for (const auto& [ch, count] : charfreqs) {
+        outBytes.push_back(static_cast<char>(ch));
+        outBytes.push_back(static_cast<char>((count >> 24) & 0xFF));
+        outBytes.push_back(static_cast<char>((count >> 16) & 0xFF));
+        outBytes.push_back(static_cast<char>((count >> 8) & 0xFF));
+        outBytes.push_back(static_cast<char>(count & 0xFF));
+    }
+    string bitStream;
+    for (unsigned char ch : input) {
+        bitStream += charbinarycodes[ch];
+    }
+
+    
+    for (int i = 0; i < bitStream.size(); i += 32) {
+        int x = 0;
+        size_t bitsInChunk = min<size_t>(32, bitStream.size() - i);
+
+        for (int b = 0; b < bitsInChunk; b++) {
+            if (bitStream[i + b] == '1') {
+                x |= (1U << (31 - b));
             }
         }
-        return ans;
-    };
-    vector<Node*> rootchildren = getleaves(getleaves,root);
-    sort(rootchildren.begin(),rootchildren.end(), [](Node* a, Node* b) {
-        return a->ch < b->ch;
-    });
-    assignPrefix[assignPrefix,root,""];
-    unordered_map<char,string> charbinarycodes;
-    for(const auto& leaf : getleaves(getleaves,root)){
-        charbinarycodes[leaf->ch] = leaf->idstring;
-    }
-    string binaryansstring;
-    for(const auto& ch : input){
-        binaryansstring += charbinarycodes[ch];
-    }
-    
-}
 
+        // Calculate exact bytes needed (1 to 4) for this chunk
+        int bytesNeeded = (bitsInChunk + 7) / 8;
+        int minShift = 32 - (bytesNeeded * 8);
+
+        for (int s = 24; s >= minShift; s -= 8) {
+            outBytes += char((x >> s) & 255);
+        }
+    }
+    std::ofstream outFile("s12.huff", std::ios::binary);
+    outFile.write(outBytes.data(), outBytes.size());
+    outFile.close();
+    
+    return outBytes;
+}
 // ----------------------------------------------------------------- main ----
 // Run:  ./huff 3     -> prints step 3's answer and its stage key
 int main(int argc, char** argv) {
