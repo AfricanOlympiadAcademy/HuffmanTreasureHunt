@@ -56,7 +56,7 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 
 string solveStep1(){
     //driver:mikiyas;
-    string object= readFile("/home/alpha/Desktop/alpha/huffmanassignment/HuffmanTreasureHunt/s1_text.txt");
+    string object= readFile("/home/alpha/Desktop/alpha/huffmanassignment/HuffmanTreasureHunt/s2_table.txt");
     int s = object.size();
     vector<pair<char,int>> map;
     //driver: alpha;
@@ -97,10 +97,116 @@ string solveStep1(){
 
 
 
-string solveStep2()  { /* s2_table.txt           */ return ""; }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
-string solveStep4()  { /* s4_queue.txt           */ return ""; }
-string solveStep5()  { /* s5_freq.txt            */ return ""; }
+string solveStep2(){
+    // driver alpha // 
+     vector<string> object= partsOf("/home/alpha/Desktop/alpha/huffmanassignment/HuffmanTreasureHunt/s2_table.txt");
+    string part_A = object[0];
+    string part_B = object[1];
+    istringstream in(part_A);
+    int ascii;
+    string code;
+    map< string, char> map;
+    while (in >> ascii >> code) {
+        char letter = (char)ascii;
+        map[code]= letter;
+    }
+    //driver :mikiyas;
+    int len = part_B.size();
+    int count = 0;
+    string check = "";
+    string ans = "";
+    while(count<len){
+        check+=part_B[count];
+        auto it = map.find(check);
+        if(it!=map.end()){
+            ans += map[check];
+            check = "";
+        }
+        count++;
+    }
+    return ans;
+    }
+string solveStep3()  {
+    // driver alpha // 
+     vector<string> object= partsOf("/home/alpha/Desktop/alpha/huffmanassignment/HuffmanTreasureHunt/clue1_codebook.txt");
+    string part_A = object[0];
+    string part_B = object[1];
+    istringstream in(part_A);
+    int ascii;
+    string code;
+    map< string, char> map;
+    while (in >> ascii >> code) {
+        char letter = (char)ascii;
+        map[code]= letter;
+    }
+    //driver :mikiyas;
+    int len = part_B.size();
+    int count = 0;
+    string check = "";
+    string ans = "";
+    while(count<len){
+        check+=part_B[count];
+        auto it = map.find(check);
+        if(it!=map.end()){
+            ans += map[check];
+            check = "";
+        }
+        count++;
+    }
+    return ans; }
+string solveStep4()  { 
+    // driver: mikiyas;
+    vector<string> object= partsOf("/home/alpha/Desktop/alpha/huffmanassignment/HuffmanTreasureHunt/s4_queue.txt");
+    string obj = object[0];
+    priority_queue<pair<int,char>,vector<pair<int,char>>,greater<pair<int,char>>> pq;
+    istringstream in(obj);
+    int number;
+    char letter;
+    while (in >> number >> letter) {
+        pq.push({number,letter});
+    }
+    string ans = "";
+    while(!pq.empty()){
+        ans += pq.top().second;
+        pq.pop();
+    }
+    cout << ans<<"\n";
+    return ans;
+    }
+string solveStep5()  {
+    //driver:alpha;
+    priority_queue ans 
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
 string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
